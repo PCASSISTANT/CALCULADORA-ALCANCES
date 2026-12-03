@@ -3,391 +3,519 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Alcance de Inventario — SEBANGO</title>
+  <title>Control de Alcance · SEBANGO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f7fb;
-      --ink: #121318;
-      --card: #ffffff;
-      --surface: #eef1f6;
-      --line: #121318;
-      --teal: #2bab97;
-      --accent: #6c4eff;
-      --accent-soft: rgba(108, 78, 255, 0.14);
-      --grad: linear-gradient(150deg, #e8b4d0 0%, #f6e752 100%);
-      --muted: #5c6270;
-      --err: #c62828;
-      --ok: #1b8a5a;
-      --warn: #c47d00;
-      --crit: #c62828;
-      --shadow-card: 0 10px 28px rgba(18, 19, 24, 0.06);
+      --bg: #eef2f6;
+      --panel: #ffffff;
+      --panel-2: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-ink: #ffffff;
+      --primary-soft: rgba(2, 132, 199, 0.12);
+      --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.12);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --crit: #dc2626;
+      --crit-bg: rgba(220, 38, 38, 0.12);
+      --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #121318;
-        --ink: #f4f5f8;
-        --card: #1b1d24;
-        --surface: #252832;
-        --line: #f4f5f8;
-        --accent-soft: rgba(124, 92, 255, 0.22);
-        --muted: #a3a9b8;
-        --err: #ff7b72;
-        --ok: #3dd68c;
-        --warn: #ffb84d;
-        --crit: #ff7b72;
-        --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+        --bg: #0b1120;
+        --panel: #111827;
+        --panel-2: #1e293b;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --primary: #38bdf8;
+        --primary-ink: #061320;
+        --primary-soft: rgba(56, 189, 248, 0.14);
+        --ok: #34d399;
+        --ok-bg: rgba(52, 211, 153, 0.14);
+        --warn: #fbbf24;
+        --warn-bg: rgba(251, 191, 36, 0.15);
+        --crit: #f87171;
+        --crit-bg: rgba(248, 113, 113, 0.15);
+        --shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.55);
       }
     }
 
     :root[data-theme="dark"] {
-      --bg: #121318;
-      --ink: #f4f5f8;
-      --card: #1b1d24;
-      --surface: #252832;
-      --line: #f4f5f8;
-      --accent-soft: rgba(124, 92, 255, 0.22);
-      --muted: #a3a9b8;
-      --err: #ff7b72;
-      --ok: #3dd68c;
-      --warn: #ffb84d;
-      --crit: #ff7b72;
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #38bdf8;
+      --primary-ink: #061320;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --ok-bg: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.15);
+      --crit: #f87171;
+      --crit-bg: rgba(248, 113, 113, 0.15);
+      --shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.55);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
+      min-height: 100vh;
       background:
-        radial-gradient(circle at top center, var(--accent-soft), transparent 55%),
+        linear-gradient(180deg, var(--primary-soft) 0%, transparent 260px),
         var(--bg);
       color: var(--ink);
-      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       display: flex;
       justify-content: center;
+      padding: 20px 16px 44px;
     }
 
-    main {
+    .app {
       width: 100%;
-      max-width: 540px;
-      padding: 20px 18px 48px;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .topbar {
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .badge-shift {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid rgba(128, 128, 128, 0.2);
-    }
-
-    .actions-top {
+    .brand {
       display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
-    .btn-ghost {
-      font-family: inherit;
-      font-size: 12px;
+    .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
-      border: 1.5px solid rgba(128, 128, 128, 0.28);
-      background: var(--card);
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
       color: var(--ink);
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--panel-2);
     }
 
-    header {
-      text-align: center;
+    .btn:active {
+      transform: scale(0.98);
     }
 
-    h1 {
-      font-family: 'Abril Fatface', Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(42px, 12vw, 62px);
-      letter-spacing: 2px;
-      margin: 4px 0 14px;
-      line-height: 1.05;
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
 
-    .pill {
-      border: 3px solid var(--line);
-      border-radius: 40px;
-      background: var(--card);
-      box-shadow: 0 6px 0 var(--teal);
-      padding: 0 20px;
-      max-width: 390px;
-      margin: 0 auto;
+    .selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .input-wrap {
+      position: relative;
       display: flex;
       align-items: center;
+      background: var(--panel-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    input {
+    .input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .input-wrap.active-source {
+      border-color: var(--primary);
+    }
+
+    input, select {
       font-family: inherit;
       color: var(--ink);
       background: transparent;
       border: 0;
       outline: 0;
-    }
-
-    .pill input {
       width: 100%;
-      text-align: center;
-      font-weight: 700;
-      font-size: 24px;
-      height: 62px;
-      text-transform: uppercase;
     }
 
-    .press-line {
-      min-height: 36px;
-      margin: 12px auto 0;
-      max-width: 460px;
-      font-size: 15px;
-      color: var(--muted);
-      font-weight: 700;
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .press-line b {
-      color: var(--ink);
-    }
-
-    .press-line.err {
-      color: var(--err);
-    }
-
-    .row {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      margin-top: 14px;
-    }
-
-    .col {
-      flex: 1;
-      max-width: 220px;
-      text-align: center;
-    }
-
-    label.field-label {
-      display: block;
-      font-weight: 700;
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-
-    .box {
-      border-radius: 18px;
-      background: var(--card);
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 14px rgba(108, 78, 255, 0.22);
-      transition: box-shadow 0.15s ease;
-    }
-
-    .box input {
-      width: 100%;
-      text-align: center;
-      font-weight: 700;
-      font-size: 24px;
-      height: 58px;
-    }
-
-    .box.active {
-      box-shadow: 0 0 0 3px var(--accent), 0 0 20px rgba(108, 78, 255, 0.42);
-    }
-
-    .res {
-      margin-top: 28px;
-      text-align: center;
-    }
-
-    .res-title {
+    .seb-input {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 20px;
       font-weight: 700;
-      margin-bottom: 10px;
+      padding: 12px 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .press-select {
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 13px 12px;
+      cursor: pointer;
+    }
+
+    .feedback-bar {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 32px;
+      font-size: 13px;
+    }
+
+    .status-text {
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .status-text.err {
+      color: var(--crit);
+      font-weight: 700;
+    }
+
+    .press-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .qty-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .qty-box .input-wrap {
+      padding-right: 12px;
+    }
+
+    .qty-input {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 12px 14px;
+    }
+
+    .unit-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .hero-result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    .status-pill {
+    .hero-label {
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--surface);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--muted);
     }
 
-    .status-pill.ok { color: var(--ok); }
-    .status-pill.warn { color: var(--warn); }
-    .status-pill.crit { color: var(--crit); }
-
-    .hex {
-      clip-path: polygon(7% 0, 93% 0, 100% 50%, 93% 100%, 7% 100%, 0 50%);
-      background: var(--card);
-      max-width: 360px;
-      margin: 0 auto;
-      box-shadow: var(--shadow-card);
-    }
-
-    .hex > div {
-      background: var(--grad);
-      height: 104px;
+    .hero-value-row {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      color: #111;
-      outline: 3px solid rgba(255, 255, 255, 0.85);
-      outline-offset: -10px;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
     }
 
-    .hex b {
-      font-size: 42px;
+    .hero-hours {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(36px, 8vw, 48px);
+      font-weight: 700;
       line-height: 1;
-      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    .hex small {
-      font-size: 13px;
+    .hero-unit {
+      font-size: 15px;
       font-weight: 700;
-      opacity: 0.82;
-      margin-top: 2px;
+      color: var(--muted);
     }
 
-    .metrics-grid {
-      margin-top: 18px;
+    .badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: transparent;
+    }
+
+    .badge.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: transparent;
+    }
+
+    .badge.crit {
+      background: var(--crit-bg);
+      color: var(--crit);
+      border-color: transparent;
+    }
+
+    .meter-track {
+      margin-top: 16px;
+      height: 8px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--panel-2);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .meter-fill.ok { background: var(--ok); }
+    .meter-fill.warn { background: var(--warn); }
+    .meter-fill.crit { background: var(--crit); }
+
+    .specs-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
     }
 
-    .metric-card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 12px 10px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(128, 128, 128, 0.14);
+    .spec {
+      background: var(--panel-2);
+      border-radius: 12px;
+      padding: 12px;
     }
 
-    .metric-card span {
+    .spec span {
       display: block;
       font-size: 11px;
       font-weight: 700;
-      color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.05em;
+      color: var(--muted);
     }
 
-    .metric-card strong {
+    .spec strong {
       display: block;
-      margin-top: 4px;
-      font-size: 16px;
+      margin-top: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
       font-weight: 700;
     }
 
-    @media (max-width: 420px) {
-      .metrics-grid {
+    @media (max-width: 540px) {
+      .selector-grid {
+        grid-template-columns: 1fr;
+      }
+      .qty-grid {
+        grid-template-columns: 1fr;
+      }
+      .specs-grid {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="topbar">
-      <span class="badge-shift" id="shiftBadge">Jornada: 17 h/día</span>
-      <div class="actions-top">
-        <button type="button" class="btn-ghost" id="btnClear">Limpiar</button>
-        <button type="button" class="btn-ghost" id="btnTheme" aria-label="Cambiar tema">Tema</button>
-      </div>
-    </div>
-
-    <header>
-      <h1>SEBANGO</h1>
-      <div class="pill">
-        <input id="seb" list="lista" placeholder="Ej. K490" autocomplete="off" autocapitalize="characters" spellcheck="false">
-      </div>
-      <datalist id="lista"></datalist>
-      <div class="press-line" id="pressLine">Escribe o elige el SEBANGO</div>
-    </header>
-
-    <div class="row">
-      <div class="col">
-        <label class="field-label" for="pz">Piezas</label>
-        <div class="box active" id="bpz">
-          <input id="pz" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
-        </div>
-      </div>
-      <div class="col">
-        <label class="field-label" for="cj">Cajas</label>
-        <div class="box" id="bcj">
-          <input id="cj" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
-        </div>
-      </div>
-    </div>
-
-    <section class="res" aria-live="polite">
-      <div class="res-title">
-        <span>Alcance</span>
-        <span class="status-pill" id="statusPill">Sin cálculo</span>
-      </div>
-      <div class="hex">
+  <div class="app">
+    <nav class="nav">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
         <div>
-          <b id="hrs">—</b>
-          <small>horas</small>
+          <div class="brand-title">Alcance de Inventario</div>
+          <div class="brand-sub">Cálculo por SEBANGO, QPC y requerimiento diario</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <span class="chip" id="shiftChip">17H / DÍA</span>
+        <button type="button" class="btn" id="btnClear">Reiniciar</button>
+        <button type="button" class="btn" id="btnTheme">Tema</button>
+      </div>
+    </nav>
+
+    <section class="card">
+      <div class="selector-grid">
+        <div class="field-group">
+          <label for="seb">Código SEBANGO</label>
+          <div class="input-wrap">
+            <input id="seb" class="seb-input" list="sebangoList" placeholder="Ej. K490, T555..." autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </div>
+          <datalist id="sebangoList"></datalist>
+        </div>
+
+        <div class="field-group">
+          <label for="pressFilter">Filtrar prensa</label>
+          <div class="input-wrap">
+            <select id="pressFilter" class="press-select">
+              <option value="">Todas las prensas</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="feedback-bar">
+        <span class="status-text" id="statusText">Selecciona o escribe un SEBANGO para comenzar.</span>
+        <span class="press-tag" id="pressTag">PRENSA: —</span>
+      </div>
+
+      <div class="qty-grid">
+        <div class="field-group qty-box">
+          <label for="pz">Inventario en piezas</label>
+          <div class="input-wrap active-source" id="bpz">
+            <input id="pz" class="qty-input" type="number" inputmode="numeric" min="0" step="any" placeholder="0">
+            <span class="unit-tag">PZAS</span>
+          </div>
+        </div>
+
+        <div class="field-group qty-box">
+          <label for="cj">Inventario en cajas</label>
+          <div class="input-wrap" id="bcj">
+            <input id="cj" class="qty-input" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+            <span class="unit-tag">CJAS</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="metrics-grid" id="metrics">
-      <div class="metric-card">
-        <span>QPC</span>
-        <strong id="mQpc">—</strong>
+    <section class="card" aria-live="polite">
+      <div class="hero-result">
+        <div>
+          <div class="hero-label">Alcance estimado</div>
+          <div class="hero-value-row">
+            <span class="hero-hours" id="hrs">—</span>
+            <span class="hero-unit">horas</span>
+          </div>
+        </div>
+        <span class="badge" id="scopeBadge">Sin datos</span>
       </div>
-      <div class="metric-card">
-        <span>Req. Diario</span>
-        <strong id="mReq">—</strong>
+
+      <div class="meter-track" aria-hidden="true">
+        <div class="meter-fill" id="meterFill"></div>
       </div>
-      <div class="metric-card">
-        <span>Prensa</span>
-        <strong id="mPress">—</strong>
+
+      <div class="specs-grid">
+        <div class="spec">
+          <span>QPC (Pzas / Caja)</span>
+          <strong id="mQpc">—</strong>
+        </div>
+        <div class="spec">
+          <span>Req. Diario</span>
+          <strong id="mReq">—</strong>
+        </div>
+        <div class="spec">
+          <span>Prensa / Proceso</span>
+          <strong id="mPress">—</strong>
+        </div>
       </div>
     </section>
-  </main>
+  </div>
 
   <script>
     // Formato: "SEBANGO": { prensa: ProcessName, qpc: QPC, reqDiario: DailyUsagePcs }
@@ -713,33 +841,59 @@
 
     let last = "pz";
 
-    function buildDatalist() {
-      const dl = $("lista");
-      dl.innerHTML = "";
-      Object.keys(DB).sort().forEach((k) => {
-        const o = document.createElement("option");
-        o.value = k;
-        o.label = DB[k].prensa;
-        dl.appendChild(o);
+    function initSelectors() {
+      const presses = [...new Set(Object.values(DB).map((d) => d.prensa).filter(Boolean))].sort();
+      const sel = $("pressFilter");
+      presses.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = p;
+        sel.appendChild(opt);
       });
+      populateDatalist("");
     }
 
-    function setStatus(horas) {
-      const pill = $("statusPill");
-      pill.className = "status-pill";
+    function populateDatalist(press) {
+      const dl = $("sebangoList");
+      dl.innerHTML = "";
+      Object.keys(DB)
+        .filter((k) => !press || DB[k].prensa === press)
+        .sort()
+        .forEach((k) => {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.label = DB[k].prensa;
+          dl.appendChild(opt);
+        });
+    }
+
+    function setScopeIndicator(horas) {
+      const badge = $("scopeBadge");
+      const fill = $("meterFill");
+      badge.className = "badge";
+      fill.className = "meter-fill";
+
       if (isNaN(horas) || !isFinite(horas)) {
-        pill.textContent = "Sin cálculo";
+        badge.textContent = "Sin datos";
+        fill.style.width = "0%";
         return;
       }
+
+      const pct = Math.max(0, Math.min(100, (horas / 34) * 100));
+      fill.style.width = `${pct}%`;
+
       if (horas <= 8) {
-        pill.textContent = "Crítico (≤ 8h)";
-        pill.classList.add("crit");
+        badge.textContent = "Nivel Crítico (≤ 8h)";
+        badge.classList.add("crit");
+        fill.classList.add("crit");
       } else if (horas <= HORAS) {
-        pill.textContent = "Preventivo (≤ 17h)";
-        pill.classList.add("warn");
+        badge.textContent = "Atención (≤ 17h)";
+        badge.classList.add("warn");
+        fill.classList.add("warn");
       } else {
-        pill.textContent = "Saludable";
-        pill.classList.add("ok");
+        badge.textContent = "Cobertura Estable";
+        badge.classList.add("ok");
+        fill.classList.add("ok");
       }
     }
 
@@ -748,28 +902,29 @@
       $("mQpc").textContent = "—";
       $("mReq").textContent = "—";
       $("mPress").textContent = "—";
-      setStatus(NaN);
+      $("pressTag").textContent = "PRENSA: —";
+      setScopeIndicator(NaN);
     }
 
     function calc(src) {
       if (src) last = src;
       const k = $("seb").value.trim().toUpperCase();
       const item = DB[k];
-      const pressEl = $("pressLine");
+      const statusEl = $("statusText");
 
-      $("bpz").classList.toggle("active", last === "pz");
-      $("bcj").classList.toggle("active", last === "cj");
+      $("bpz").classList.toggle("active-source", last === "pz");
+      $("bcj").classList.toggle("active-source", last === "cj");
 
       if (!k) {
-        pressEl.textContent = "Escribe o elige el SEBANGO";
-        pressEl.className = "press-line";
+        statusEl.textContent = "Selecciona o escribe un SEBANGO para comenzar.";
+        statusEl.className = "status-text";
         resetOutput();
         return;
       }
 
       if (!item) {
-        pressEl.textContent = "SEBANGO no encontrado";
-        pressEl.className = "press-line err";
+        statusEl.textContent = "SEBANGO no encontrado en la tabla.";
+        statusEl.className = "status-text err";
         resetOutput();
         return;
       }
@@ -778,15 +933,16 @@
       const reqDiario = item.reqDiario != null ? Number(item.reqDiario) : NaN;
       const prensa = item.prensa || "—";
 
-      pressEl.className = "press-line";
-      pressEl.innerHTML = `Prensa: <b>${prensa}</b>`;
+      statusEl.textContent = `SEBANGO ${k} activo`;
+      statusEl.className = "status-text";
+      $("pressTag").textContent = `PRENSA: ${prensa}`;
       $("mPress").textContent = prensa;
       $("mQpc").textContent = qpc > 0 ? `${fmt(qpc)} pzas` : "—";
       $("mReq").textContent = !isNaN(reqDiario) && reqDiario > 0 ? `${fmt(reqDiario)} pzas` : "N/D";
 
       if (!(qpc > 0)) {
         $("hrs").textContent = "—";
-        setStatus(NaN);
+        setScopeIndicator(NaN);
         return;
       }
 
@@ -802,17 +958,26 @@
 
       if (isNaN(pcs) || pcs < 0 || !(reqDiario > 0)) {
         $("hrs").textContent = "—";
-        setStatus(NaN);
+        setScopeIndicator(NaN);
         return;
       }
 
       const horasAlcance = pcs / (reqDiario / HORAS);
       $("hrs").textContent = fmt(horasAlcance);
-      setStatus(horasAlcance);
+      setScopeIndicator(horasAlcance);
     }
 
-    $("shiftBadge").textContent = `Jornada: ${HORAS} h/día`;
-    buildDatalist();
+    $("shiftChip").textContent = `${HORAS}H / DÍA`;
+    initSelectors();
+
+    $("pressFilter").addEventListener("change", (e) => {
+      populateDatalist(e.target.value);
+      const current = $("seb").value.trim().toUpperCase();
+      if (current && e.target.value && DB[current]?.prensa !== e.target.value) {
+        $("seb").value = "";
+        calc();
+      }
+    });
 
     $("seb").addEventListener("input", () => calc());
     $("pz").addEventListener("input", () => calc("pz"));
@@ -822,8 +987,10 @@
       $("seb").value = "";
       $("pz").value = "";
       $("cj").value = "";
-      $("pressLine").textContent = "Escribe o elige el SEBANGO";
-      $("pressLine").className = "press-line";
+      $("pressFilter").value = "";
+      populateDatalist("");
+      $("statusText").textContent = "Selecciona o escribe un SEBANGO para comenzar.";
+      $("statusText").className = "status-text";
       resetOutput();
       $("seb").focus();
     });
