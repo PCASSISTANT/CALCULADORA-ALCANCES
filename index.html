@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Alcance de inventario — SEBANGO</title>
+  <title>Alcance de Inventario — SEBANGO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8f9fb;
+      --bg: #f6f7fb;
       --ink: #121318;
       --card: #ffffff;
-      --surface: #f1f3f7;
+      --surface: #eef1f6;
       --line: #121318;
       --teal: #2bab97;
       --accent: #6c4eff;
@@ -23,7 +23,7 @@
       --ok: #1b8a5a;
       --warn: #c47d00;
       --crit: #c62828;
-      --shadow-card: 0 10px 30px rgba(18, 19, 24, 0.06);
+      --shadow-card: 0 10px 28px rgba(18, 19, 24, 0.06);
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -166,7 +166,7 @@
     .press-line {
       min-height: 36px;
       margin: 12px auto 0;
-      max-width: 440px;
+      max-width: 460px;
       font-size: 15px;
       color: var(--muted);
       font-weight: 700;
@@ -209,8 +209,8 @@
       border-radius: 18px;
       background: var(--card);
       border: 2px solid var(--accent);
-      box-shadow: 0 0 14px rgba(108, 78, 255, 0.25);
-      transition: box-shadow 0.15s ease, transform 0.12s ease;
+      box-shadow: 0 0 14px rgba(108, 78, 255, 0.22);
+      transition: box-shadow 0.15s ease;
     }
 
     .box input {
@@ -222,7 +222,7 @@
     }
 
     .box.active {
-      box-shadow: 0 0 0 3px var(--accent), 0 0 20px rgba(108, 78, 255, 0.45);
+      box-shadow: 0 0 0 3px var(--accent), 0 0 20px rgba(108, 78, 255, 0.42);
     }
 
     .res {
@@ -238,6 +238,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .status-pill {
@@ -263,7 +264,7 @@
 
     .hex > div {
       background: var(--grad);
-      height: 102px;
+      height: 104px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -282,7 +283,7 @@
     .hex small {
       font-size: 13px;
       font-weight: 700;
-      opacity: 0.8;
+      opacity: 0.82;
       margin-top: 2px;
     }
 
@@ -338,7 +339,7 @@
     <header>
       <h1>SEBANGO</h1>
       <div class="pill">
-        <input id="seb" list="lista" placeholder="Ej. K592" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <input id="seb" list="lista" placeholder="Ej. K490" autocomplete="off" autocapitalize="characters" spellcheck="false">
       </div>
       <datalist id="lista"></datalist>
       <div class="press-line" id="pressLine">Escribe o elige el SEBANGO</div>
@@ -389,24 +390,336 @@
   </main>
 
   <script>
-    // Formato por registro:
-    // "SEBANGO": { prensa: "Prensa", qpc: PiezasPorCaja, reqDiario: RequerimientoDiario }
-    // Pega aquí los datos extraídos de tu Excel (sin incluir el archivo Excel en la app)
-    const DB = {};
+    // Formato: "SEBANGO": { prensa: ProcessName, qpc: QPC, reqDiario: DailyUsagePcs }
+    const DB = {
+      // LPS150
+      "K490": { prensa: "LPS150", qpc: 90, reqDiario: 1307 },
+      "K476": { prensa: "LPS150", qpc: 60, reqDiario: 1307 },
+      "K101": { prensa: "LPS150", qpc: 30, reqDiario: 1307 },
+      "K591": { prensa: "LPS150", qpc: 60, reqDiario: 1307 },
+      "K102": { prensa: "LPS150", qpc: 30, reqDiario: 1307 },
+      "T555": { prensa: "LPS150", qpc: 56, reqDiario: 518 },
+      "K555": { prensa: "LPS150", qpc: 36, reqDiario: 449 },
+      "K584": { prensa: "LPS150", qpc: 24, reqDiario: 1354 },
+      "C202": { prensa: "LPS150", qpc: 18, reqDiario: 150 },
+      "T556": { prensa: "LPS150", qpc: 36, reqDiario: 607 },
+      "K517": { prensa: "LPS150", qpc: 48, reqDiario: 1307 },
+      "K586": { prensa: "LPS150", qpc: 48, reqDiario: 1307 },
+      "C201": { prensa: "LPS150", qpc: 20, reqDiario: 150 },
+      "K585": { prensa: "LPS150", qpc: 48, reqDiario: 1307 },
+      "K583": { prensa: "LPS150", qpc: 24, reqDiario: 1354 },
+      "K556": { prensa: "LPS150", qpc: 36, reqDiario: 607 },
+      "K507": { prensa: "LPS150", qpc: 48, reqDiario: 1307 },
+      "K580": { prensa: "LPS150", qpc: 36, reqDiario: 127 },
 
-    const HORAS = 17; // Horas laborales al día según tu Excel
+      // TD200
+      "K138": { prensa: "TD200", qpc: 36, reqDiario: null },
+      "K129": { prensa: "TD200", qpc: 12, reqDiario: 1307 },
+      "K514": { prensa: "TD200", qpc: 160, reqDiario: 1307 },
+      "K106": { prensa: "TD200", qpc: 60, reqDiario: null },
+      "K499": { prensa: "TD200", qpc: 160, reqDiario: 1307 },
+      "K137": { prensa: "TD200", qpc: 36, reqDiario: 1307 },
+      "K574": { prensa: "TD200", qpc: 48, reqDiario: 1307 },
+      "K147": { prensa: "TD200", qpc: 30, reqDiario: 1307 },
+      "K146": { prensa: "TD200", qpc: 30, reqDiario: 1307 },
+      "K413": { prensa: "TD200", qpc: 20, reqDiario: 1307 },
+      "K105": { prensa: "TD200", qpc: 60, reqDiario: 1307 },
+      "K475": { prensa: "TD200", qpc: 48, reqDiario: 127 },
+      "K489": { prensa: "TD200", qpc: 36, reqDiario: 26 },
+      "K472": { prensa: "TD200", qpc: 70, reqDiario: 127 },
+
+      // PG300 - PG1
+      "K501": { prensa: "PG300 - PG1", qpc: 48, reqDiario: 1307 },
+      "K568": { prensa: "PG300 - PG1", qpc: 120, reqDiario: 1354 },
+      "K418": { prensa: "PG300 - PG1", qpc: 48, reqDiario: 1307 },
+      "K176": { prensa: "PG300 - PG1", qpc: 40, reqDiario: 1307 },
+      "K160": { prensa: "PG300 - PG1", qpc: 24, reqDiario: 1307 },
+      "K415": { prensa: "PG300 - PG1", qpc: 60, reqDiario: 1307 },
+      "K405": { prensa: "PG300 - PG1", qpc: 64, reqDiario: 2614 },
+      "K412": { prensa: "PG300 - PG1", qpc: 90, reqDiario: 1307 },
+      "K401": { prensa: "PG300 - PG1", qpc: 48, reqDiario: 1307 },
+      "K567": { prensa: "PG300 - PG1", qpc: 120, reqDiario: 1354 },
+      "K508": { prensa: "PG300 - PG1", qpc: 12, reqDiario: 1307 },
+      "K466": { prensa: "PG300 - PG1", qpc: 40, reqDiario: 1307 },
+      "K425": { prensa: "PG300 - PG1", qpc: 180, reqDiario: 1307 },
+      "K448": { prensa: "PG300 - PG1", qpc: 72, reqDiario: 1307 },
+      "K437": { prensa: "PG300 - PG1", qpc: 80, reqDiario: 1307 },
+      "K175": { prensa: "PG300 - PG1", qpc: 40, reqDiario: 1307 },
+      "K423": { prensa: "PG300 - PG1", qpc: 60, reqDiario: 1307 },
+      "K140": { prensa: "PG300 - PG1", qpc: 24, reqDiario: 1307 },
+      "K194": { prensa: "PG300 - PG1", qpc: 120, reqDiario: 1307 },
+      "K145": { prensa: "PG300 - PG1", qpc: 24, reqDiario: 1307 },
+      "K419": { prensa: "PG300 - PG1", qpc: 60, reqDiario: 1307 },
+      "K183": { prensa: "PG300 - PG1", qpc: 120, reqDiario: 1307 },
+      "K451": { prensa: "PG300 - PG1", qpc: 240, reqDiario: 1307 },
+      "K550": { prensa: "PG300 - PG1", qpc: 70, reqDiario: 1303 },
+      "K165": { prensa: "PG300 - PG1", qpc: 24, reqDiario: 274 },
+      "K195": { prensa: "PG300 - PG1", qpc: 120, reqDiario: 1307 },
+      "K498": { prensa: "PG300 - PG1", qpc: 200, reqDiario: 1307 },
+      "K513": { prensa: "PG300 - PG1", qpc: 48, reqDiario: 1307 },
+      "K403": { prensa: "PG300 - PG1", qpc: 96, reqDiario: 1307 },
+      "K463": { prensa: "PG300 - PG1", qpc: 48, reqDiario: 1307 },
+      "K518": { prensa: "PG300 - PG1", qpc: 12, reqDiario: 1307 },
+      "K447": { prensa: "PG300 - PG1", qpc: 72, reqDiario: 1307 },
+      "K417": { prensa: "PG300 - PG1", qpc: 140, reqDiario: 1307 },
+      "K416": { prensa: "PG300 - PG1", qpc: 48, reqDiario: 1307 },
+      "K461": { prensa: "PG300 - PG1", qpc: 48, reqDiario: 1307 },
+      "K495": { prensa: "PG300 - PG1", qpc: 200, reqDiario: 1307 },
+      "K487": { prensa: "PG300 - PG1", qpc: 45, reqDiario: 1307 },
+      "T183": { prensa: "PG300 - PG1", qpc: 120, reqDiario: 700 },
+
+      // PG200 - PG2
+      "K108": { prensa: "PG200 - PG2", qpc: 120, reqDiario: 1307 },
+      "K121": { prensa: "PG200 - PG2", qpc: 300, reqDiario: null },
+      "K111": { prensa: "PG200 - PG2", qpc: 120, reqDiario: 1307 },
+      "K565": { prensa: "PG200 - PG2", qpc: 160, reqDiario: 1354 },
+      "K407": { prensa: "PG200 - PG2", qpc: 200, reqDiario: 1307 },
+      "K143": { prensa: "PG200 - PG2", qpc: 80, reqDiario: 1307 },
+      "K117": { prensa: "PG200 - PG2", qpc: 300, reqDiario: 2614 },
+      "K132": { prensa: "PG200 - PG2", qpc: 160, reqDiario: 2614 },
+      "K592": { prensa: "PG200 - PG2", qpc: 60, reqDiario: 1307 },
+      "K114": { prensa: "PG200 - PG2", qpc: 60, reqDiario: 1307 },
+      "K144": { prensa: "PG200 - PG2", qpc: 80, reqDiario: 1307 },
+      "K112": { prensa: "PG200 - PG2", qpc: 120, reqDiario: 1307 },
+      "K406": { prensa: "PG200 - PG2", qpc: 200, reqDiario: 1307 },
+      "K120": { prensa: "PG200 - PG2", qpc: 300, reqDiario: 1307 },
+      "K593": { prensa: "PG200 - PG2", qpc: 60, reqDiario: 1307 },
+      "K109": { prensa: "PG200 - PG2", qpc: 2000, reqDiario: 5228 },
+      "K566": { prensa: "PG200 - PG2", qpc: 160, reqDiario: 1354 },
+      "K493": { prensa: "PG200 - PG2", qpc: 48, reqDiario: 1307 },
+      "K134": { prensa: "PG200 - PG2", qpc: 200, reqDiario: 1307 },
+      "T117": { prensa: "PG200 - PG2", qpc: 300, reqDiario: 1400 },
+      "K446": { prensa: "PG200 - PG2", qpc: 240, reqDiario: 1307 },
+      "T040": { prensa: "PG200 - PG2", qpc: 1150, reqDiario: 2800 },
+      "K492": { prensa: "PG200 - PG2", qpc: 48, reqDiario: 1307 },
+      "K122": { prensa: "PG200 - PG2", qpc: 300, reqDiario: 1307 },
+      "K133": { prensa: "PG200 - PG2", qpc: 200, reqDiario: 1307 },
+      "K455": { prensa: "PG200 - PG2", qpc: 360, reqDiario: 1307 },
+      "K107": { prensa: "PG200 - PG2", qpc: 120, reqDiario: 1307 },
+      "K488": { prensa: "PG200 - PG2", qpc: 80, reqDiario: 1354 },
+      "K458": { prensa: "PG200 - PG2", qpc: 280, reqDiario: 1307 },
+      "T114": { prensa: "PG200 - PG2", qpc: 90, reqDiario: 700 },
+      "K459": { prensa: "PG200 - PG2", qpc: 180, reqDiario: 1307 },
+      "K040": { prensa: "PG200 - PG2", qpc: 1000, reqDiario: 2428 },
+
+      // PG300 - PG3
+      "K182": { prensa: "PG300 - PG3", qpc: 120, reqDiario: 1307 },
+      "K404": { prensa: "PG300 - PG3", qpc: 96, reqDiario: 1307 },
+      "K104": { prensa: "PG300 - PG3", qpc: 50, reqDiario: 1307 },
+      "K434": { prensa: "PG300 - PG3", qpc: 48, reqDiario: 1307 },
+      "K491": { prensa: "PG300 - PG3", qpc: 90, reqDiario: 1307 },
+      "K564": { prensa: "PG300 - PG3", qpc: 150, reqDiario: 1354 },
+      "K161": { prensa: "PG300 - PG3", qpc: 24, reqDiario: 1307 },
+      "K100": { prensa: "PG300 - PG3", qpc: 60, reqDiario: 1307 },
+      "K569": { prensa: "PG300 - PG3", qpc: 30, reqDiario: 1307 },
+      "K449": { prensa: "PG300 - PG3", qpc: 96, reqDiario: 1307 },
+      "K139": { prensa: "PG300 - PG3", qpc: 120, reqDiario: 2614 },
+      "K470": { prensa: "PG300 - PG3", qpc: 120, reqDiario: 1032 },
+      "K450": { prensa: "PG300 - PG3", qpc: 96, reqDiario: 1307 },
+      "K099": { prensa: "PG300 - PG3", qpc: 60, reqDiario: 1307 },
+      "K103": { prensa: "PG300 - PG3", qpc: 50, reqDiario: 1307 },
+      "K438": { prensa: "PG300 - PG3", qpc: 72, reqDiario: 1307 },
+      "K433": { prensa: "PG300 - PG3", qpc: 48, reqDiario: 1307 },
+      "K560": { prensa: "PG300 - PG3", qpc: 100, reqDiario: 1307 },
+      "K576": { prensa: "PG300 - PG3", qpc: 50, reqDiario: 1307 },
+      "K468": { prensa: "PG300 - PG3", qpc: 120, reqDiario: 1032 },
+      "K439": { prensa: "PG300 - PG3", qpc: 80, reqDiario: 1307 },
+      "K196": { prensa: "PG300 - PG3", qpc: 100, reqDiario: 1307 },
+      "K440": { prensa: "PG300 - PG3", qpc: 36, reqDiario: 1307 },
+      "T182": { prensa: "PG300 - PG3", qpc: 120, reqDiario: 700 },
+      "K547": { prensa: "PG300 - PG3", qpc: 72, reqDiario: 1303 },
+      "K432": { prensa: "PG300 - PG3", qpc: 60, reqDiario: 1307 },
+      "K548": { prensa: "PG300 - PG3", qpc: 120, reqDiario: 1303 },
+      "K570": { prensa: "PG300 - PG3", qpc: 30, reqDiario: 1307 },
+      "K441": { prensa: "PG300 - PG3", qpc: 30, reqDiario: 1307 },
+      "K430": { prensa: "PG300 - PG3", qpc: 60, reqDiario: 1307 },
+      "K444": { prensa: "PG300 - PG3", qpc: 60, reqDiario: 1307 },
+      "K559": { prensa: "PG300 - PG3", qpc: 100, reqDiario: 1307 },
+      "K435": { prensa: "PG300 - PG3", qpc: 60, reqDiario: 1307 },
+      "K197": { prensa: "PG300 - PG3", qpc: 100, reqDiario: 1307 },
+      "K431": { prensa: "PG300 - PG3", qpc: 100, reqDiario: 1307 },
+      "K543": { prensa: "PG300 - PG3", qpc: 72, reqDiario: 1303 },
+      "K443": { prensa: "PG300 - PG3", qpc: 300, reqDiario: 1307 },
+      "K427": { prensa: "PG300 - PG3", qpc: 240, reqDiario: 1307 },
+      "K546": { prensa: "PG300 - PG3", qpc: 72, reqDiario: 1303 },
+      "K166": { prensa: "PG300 - PG3", qpc: 24, reqDiario: 274 },
+      "K573": { prensa: "PG300 - PG3", qpc: 24, reqDiario: 127 },
+      "K587": { prensa: "PG300 - PG3", qpc: 20, reqDiario: 127 },
+      "K571": { prensa: "PG300 - PG3", qpc: 24, reqDiario: 127 },
+
+      // PG200 - PG4
+      "K454": { prensa: "PG200 - PG4", qpc: 140, reqDiario: 1307 },
+      "T553": { prensa: "PG200 - PG4", qpc: 1000, reqDiario: 6264 },
+      "K506": { prensa: "PG200 - PG4", qpc: 120, reqDiario: 2614 },
+      "K465": { prensa: "PG200 - PG4", qpc: 120, reqDiario: 1307 },
+      "K541": { prensa: "PG200 - PG4", qpc: 60, reqDiario: 2606 },
+      "K436": { prensa: "PG200 - PG4", qpc: 180, reqDiario: 1307 },
+      "K505": { prensa: "PG200 - PG4", qpc: 120, reqDiario: 1307 },
+      "K496": { prensa: "PG200 - PG4", qpc: 450, reqDiario: 1307 },
+      "K549": { prensa: "PG200 - PG4", qpc: 200, reqDiario: 1303 },
+      "K551": { prensa: "PG200 - PG4", qpc: 500, reqDiario: 14333 },
+      "K422": { prensa: "PG200 - PG4", qpc: 180, reqDiario: 1307 },
+      "K553": { prensa: "PG200 - PG4", qpc: 1000, reqDiario: 5463 },
+      "T552": { prensa: "PG200 - PG4", qpc: 600, reqDiario: 1392 },
+      "K420": { prensa: "PG200 - PG4", qpc: 360, reqDiario: 1307 },
+      "K537": { prensa: "PG200 - PG4", qpc: 500, reqDiario: 6515 },
+      "K445": { prensa: "PG200 - PG4", qpc: 96, reqDiario: 1307 },
+      "K453": { prensa: "PG200 - PG4", qpc: 110, reqDiario: 1307 },
+      "K452": { prensa: "PG200 - PG4", qpc: 280, reqDiario: 1307 },
+      "K521": { prensa: "PG200 - PG4", qpc: 120, reqDiario: 1307 },
+      "K456": { prensa: "PG200 - PG4", qpc: 60, reqDiario: 1307 },
+      "K442": { prensa: "PG200 - PG4", qpc: 350, reqDiario: 1307 },
+      "K421": { prensa: "PG200 - PG4", qpc: 200, reqDiario: 1307 },
+      "K588": { prensa: "PG200 - PG4", qpc: 160, reqDiario: 1307 },
+      "K460": { prensa: "PG200 - PG4", qpc: 600, reqDiario: 1307 },
+      "K464": { prensa: "PG200 - PG4", qpc: 400, reqDiario: 1307 },
+      "K462": { prensa: "PG200 - PG4", qpc: 80, reqDiario: 1307 },
+      "K500": { prensa: "PG200 - PG4", qpc: 120, reqDiario: 1307 },
+      "K457": { prensa: "PG200 - PG4", qpc: 300, reqDiario: 1307 },
+      "K424": { prensa: "PG200 - PG4", qpc: 1000, reqDiario: 1307 },
+      "K552": { prensa: "PG200 - PG4", qpc: 600, reqDiario: 1214 },
+      "K428": { prensa: "PG200 - PG4", qpc: 600, reqDiario: 1307 },
+      "K473": { prensa: "PG200 - PG4", qpc: 72, reqDiario: 127 },
+      "K185": { prensa: "PG200 - PG4", qpc: 120, reqDiario: 67 },
+      "K474": { prensa: "PG200 - PG4", qpc: 600, reqDiario: 127 },
+      "K184": { prensa: "PG200 - PG4", qpc: 120, reqDiario: 67 },
+
+      // TR1600 - TR1
+      "T056": { prensa: "TR1600 - TR1", qpc: 451, reqDiario: 217 },
+      "K478": { prensa: "TR1600 - TR1", qpc: 96, reqDiario: 1307 },
+      "K545": { prensa: "TR1600 - TR1", qpc: 120, reqDiario: 1303 },
+      "K515": { prensa: "TR1600 - TR1", qpc: 360, reqDiario: 1307 },
+      "K540": { prensa: "TR1600 - TR1", qpc: 120, reqDiario: 1303 },
+      "K527": { prensa: "TR1600 - TR1", qpc: 48, reqDiario: 1307 },
+      "K520": { prensa: "TR1600 - TR1", qpc: 200, reqDiario: 1307 },
+      "K572": { prensa: "TR1600 - TR1", qpc: 60, reqDiario: 1307 },
+      "K410": { prensa: "TR1600 - TR1", qpc: 72, reqDiario: 274 },
+      "K502": { prensa: "TR1600 - TR1", qpc: 360, reqDiario: 1307 },
+      "K510": { prensa: "TR1600 - TR1", qpc: 48, reqDiario: 1307 },
+      "K480": { prensa: "TR1600 - TR1", qpc: 96, reqDiario: 1307 },
+      "K477": { prensa: "TR1600 - TR1", qpc: 120, reqDiario: 1307 },
+      "K557": { prensa: "TR1600 - TR1", qpc: 240, reqDiario: 1307 },
+      "T477": { prensa: "TR1600 - TR1", qpc: 70, reqDiario: 700 },
+      "K494": { prensa: "TR1600 - TR1", qpc: 240, reqDiario: 1307 },
+      "K512": { prensa: "TR1600 - TR1", qpc: 200, reqDiario: 1307 },
+      "K482": { prensa: "TR1600 - TR1", qpc: 96, reqDiario: 1307 },
+      "K497": { prensa: "TR1600 - TR1", qpc: 240, reqDiario: 1307 },
+      "K056": { prensa: "TR1600 - TR1", qpc: 400, reqDiario: 188 },
+      "K525": { prensa: "TR1600 - TR1", qpc: 120, reqDiario: 31 },
+      "K529": { prensa: "TR1600 - TR1", qpc: 120, reqDiario: 31 },
+      "K533": { prensa: "TR1600 - TR1", qpc: 90, reqDiario: 31 },
+      "K542": { prensa: "TR1600 - TR1", qpc: 90, reqDiario: 31 },
+
+      // TR800 - TR2
+      "K479": { prensa: "TR800 - TR2", qpc: 24, reqDiario: 1307 },
+      "K032": { prensa: "TR800 - TR2", qpc: 48, reqDiario: 607 },
+      "T062": { prensa: "TR800 - TR2", qpc: 38, reqDiario: 700 },
+      "T032": { prensa: "TR800 - TR2", qpc: 48, reqDiario: 700 },
+      "T063": { prensa: "TR800 - TR2", qpc: 38, reqDiario: 700 },
+      "T033": { prensa: "TR800 - TR2", qpc: 48, reqDiario: 700 },
+      "K484": { prensa: "TR800 - TR2", qpc: 24, reqDiario: 1307 },
+      "T061": { prensa: "TR800 - TR2", qpc: 28, reqDiario: 700 },
+      "T064": { prensa: "TR800 - TR2", qpc: 12, reqDiario: 700 },
+      "K582": { prensa: "TR800 - TR2", qpc: 36, reqDiario: 127 },
+      "K130": { prensa: "TR800 - TR2", qpc: 30, reqDiario: 1307 },
+      "T060": { prensa: "TR800 - TR2", qpc: 28, reqDiario: 700 },
+      "K033": { prensa: "TR800 - TR2", qpc: 48, reqDiario: 607 },
+      "K578": { prensa: "TR800 - TR2", qpc: 98, reqDiario: 1307 },
+      "K065": { prensa: "TR800 - TR2", qpc: 12, reqDiario: 607 },
+      "T065": { prensa: "TR800 - TR2", qpc: 12, reqDiario: 700 },
+      "T044": { prensa: "TR800 - TR2", qpc: 30, reqDiario: 700 },
+      "K524": { prensa: "TR800 - TR2", qpc: 24, reqDiario: 1046 },
+      "K062": { prensa: "TR800 - TR2", qpc: 36, reqDiario: 607 },
+      "K060": { prensa: "TR800 - TR2", qpc: 24, reqDiario: 607 },
+      "K131": { prensa: "TR800 - TR2", qpc: 30, reqDiario: 1307 },
+      "K043": { prensa: "TR800 - TR2", qpc: 160, reqDiario: 607 },
+      "K044": { prensa: "TR800 - TR2", qpc: 160, reqDiario: 607 },
+      "K408": { prensa: "TR800 - TR2", qpc: 60, reqDiario: 1307 },
+      "K063": { prensa: "TR800 - TR2", qpc: 36, reqDiario: 607 },
+      "K061": { prensa: "TR800 - TR2", qpc: 24, reqDiario: 607 },
+      "K577": { prensa: "TR800 - TR2", qpc: 98, reqDiario: 1307 },
+      "K467": { prensa: "TR800 - TR2", qpc: 24, reqDiario: 1281 },
+      "K064": { prensa: "TR800 - TR2", qpc: 12, reqDiario: 607 },
+      "T043": { prensa: "TR800 - TR2", qpc: 30, reqDiario: 700 },
+      "K509": { prensa: "TR800 - TR2", qpc: 24, reqDiario: 1046 },
+      "K471": { prensa: "TR800 - TR2", qpc: 16, reqDiario: 301 },
+      "K186": { prensa: "TR800 - TR2", qpc: 50, reqDiario: 1307 },
+      "K581": { prensa: "TR800 - TR2", qpc: 36, reqDiario: 127 },
+      "K187": { prensa: "TR800 - TR2", qpc: 50, reqDiario: 1307 },
+      "K535": { prensa: "TR800 - TR2", qpc: 12, reqDiario: 31 },
+      "K528": { prensa: "TR800 - TR2", qpc: 12, reqDiario: 31 },
+      "K469": { prensa: "TR800 - TR2", qpc: 16, reqDiario: 301 },
+      "K037": { prensa: "TR800 - TR2", qpc: 36, reqDiario: 31 },
+
+      // TR1600 - TR3
+      "K854": { prensa: "TR1600 - TR3", qpc: 160, reqDiario: 1307 },
+      "K538": { prensa: "TR1600 - TR3", qpc: 360, reqDiario: 1303 },
+      "T036": { prensa: "TR1600 - TR3", qpc: 280, reqDiario: 700 },
+      "K485": { prensa: "TR1600 - TR3", qpc: 96, reqDiario: 1307 },
+      "K855": { prensa: "TR1600 - TR3", qpc: 160, reqDiario: 1307 },
+      "K483": { prensa: "TR1600 - TR3", qpc: 120, reqDiario: 607 },
+      "K409": { prensa: "TR1600 - TR3", qpc: 72, reqDiario: 1307 },
+      "T483": { prensa: "TR1600 - TR3", qpc: 70, reqDiario: 700 },
+      "K516": { prensa: "TR1600 - TR3", qpc: 400, reqDiario: 1307 },
+      "T069": { prensa: "TR1600 - TR3", qpc: 20, reqDiario: 700 },
+      "K503": { prensa: "TR1600 - TR3", qpc: 400, reqDiario: 1307 },
+      "K504": { prensa: "TR1600 - TR3", qpc: 12, reqDiario: 1307 },
+      "T068": { prensa: "TR1600 - TR3", qpc: 20, reqDiario: 700 },
+      "K036": { prensa: "TR1600 - TR3", qpc: 280, reqDiario: 607 },
+      "K069": { prensa: "TR1600 - TR3", qpc: 12, reqDiario: 607 },
+      "K519": { prensa: "TR1600 - TR3", qpc: 12, reqDiario: 1307 },
+      "K068": { prensa: "TR1600 - TR3", qpc: 12, reqDiario: 607 },
+      "K523": { prensa: "TR1600 - TR3", qpc: 360, reqDiario: 31 },
+      "K532": { prensa: "TR1600 - TR3", qpc: 360, reqDiario: 31 },
+      "T554": { prensa: "TR1600 - TR3", qpc: 216, reqDiario: 700 },
+      "K554": { prensa: "TR1600 - TR3", qpc: 210, reqDiario: 449 },
+      "K534": { prensa: "TR1600 - TR3", qpc: 400, reqDiario: 31 },
+      "K526": { prensa: "TR1600 - TR3", qpc: 400, reqDiario: 31 },
+      "K522": { prensa: "TR1600 - TR3", qpc: 360, reqDiario: 31 },
+      "K531": { prensa: "TR1600 - TR3", qpc: 360, reqDiario: 31 },
+
+      // TR800 - TR4
+      "K544": { prensa: "TR800 - TR4", qpc: 390, reqDiario: 1303 },
+      "K156": { prensa: "TR800 - TR4", qpc: 24, reqDiario: 1307 },
+      "K411": { prensa: "TR800 - TR4", qpc: 16, reqDiario: 1307 },
+      "K562": { prensa: "TR800 - TR4", qpc: 10, reqDiario: 1307 },
+      "K558": { prensa: "TR800 - TR4", qpc: 240, reqDiario: 1307 },
+      "K486": { prensa: "TR800 - TR4", qpc: 240, reqDiario: 1307 },
+      "K481": { prensa: "TR800 - TR4", qpc: 240, reqDiario: 1307 },
+      "K158": { prensa: "TR800 - TR4", qpc: 24, reqDiario: 1307 },
+      "T049": { prensa: "TR800 - TR4", qpc: 40, reqDiario: 700 },
+      "K429": { prensa: "TR800 - TR4", qpc: 12, reqDiario: 1307 },
+      "K050": { prensa: "TR800 - TR4", qpc: 16, reqDiario: 607 },
+      "K426": { prensa: "TR800 - TR4", qpc: 20, reqDiario: 1307 },
+      "K155": { prensa: "TR800 - TR4", qpc: 24, reqDiario: 1307 },
+      "K563": { prensa: "TR800 - TR4", qpc: 10, reqDiario: 1307 },
+      "K589": { prensa: "TR800 - TR4", qpc: 36, reqDiario: 1307 },
+      "K590": { prensa: "TR800 - TR4", qpc: 36, reqDiario: 1307 },
+      "K536": { prensa: "TR800 - TR4", qpc: 240, reqDiario: 1307 },
+      "K159": { prensa: "TR800 - TR4", qpc: 24, reqDiario: 1307 },
+      "K579": { prensa: "TR800 - TR4", qpc: 40, reqDiario: 2707 },
+      "T050": { prensa: "TR800 - TR4", qpc: 40, reqDiario: 700 },
+      "K049": { prensa: "TR800 - TR4", qpc: 16, reqDiario: 607 },
+      "K402": { prensa: "TR800 - TR4", qpc: 24, reqDiario: 264 },
+      "K561": { prensa: "TR800 - TR4", qpc: 6, reqDiario: 127 },
+      "K530": { prensa: "TR800 - TR4", qpc: 36, reqDiario: 31 },
+      "K539": { prensa: "TR800 - TR4", qpc: 36, reqDiario: 31 },
+      "K039": { prensa: "TR800 - TR4", qpc: 36, reqDiario: 31 }
+    };
+
+    const HORAS = 17;
     const $ = (id) => document.getElementById(id);
     const fmt = (n) => n.toLocaleString("es-MX", { maximumFractionDigits: 2 });
 
     let last = "pz";
 
-    function rebuildDatalist() {
+    function buildDatalist() {
       const dl = $("lista");
       dl.innerHTML = "";
       Object.keys(DB).sort().forEach((k) => {
         const o = document.createElement("option");
         o.value = k;
-        o.label = DB[k].prensa ? `Prensa ${DB[k].prensa}` : k;
+        o.label = DB[k].prensa;
         dl.appendChild(o);
       });
     }
@@ -422,7 +735,7 @@
         pill.textContent = "Crítico (≤ 8h)";
         pill.classList.add("crit");
       } else if (horas <= HORAS) {
-        pill.textContent = "Preventivo (≤ 1 día)";
+        pill.textContent = "Preventivo (≤ 17h)";
         pill.classList.add("warn");
       } else {
         pill.textContent = "Saludable";
@@ -462,16 +775,16 @@
       }
 
       const qpc = Number(item.qpc);
-      const reqDiario = Number(item.reqDiario);
-      const prensa = item.prensa ? String(item.prensa) : "—";
+      const reqDiario = item.reqDiario != null ? Number(item.reqDiario) : NaN;
+      const prensa = item.prensa || "—";
 
       pressEl.className = "press-line";
       pressEl.innerHTML = `Prensa: <b>${prensa}</b>`;
       $("mPress").textContent = prensa;
       $("mQpc").textContent = qpc > 0 ? `${fmt(qpc)} pzas` : "—";
-      $("mReq").textContent = reqDiario > 0 ? `${fmt(reqDiario)} pzas` : "—";
+      $("mReq").textContent = !isNaN(reqDiario) && reqDiario > 0 ? `${fmt(reqDiario)} pzas` : "N/D";
 
-      if (!(qpc > 0) || !(reqDiario > 0)) {
+      if (!(qpc > 0)) {
         $("hrs").textContent = "—";
         setStatus(NaN);
         return;
@@ -487,21 +800,19 @@
         $("pz").value = isNaN(pcs) ? "" : Math.round(pcs * 100) / 100;
       }
 
-      if (isNaN(pcs) || pcs < 0) {
+      if (isNaN(pcs) || pcs < 0 || !(reqDiario > 0)) {
         $("hrs").textContent = "—";
         setStatus(NaN);
         return;
       }
 
-      const consumoHora = reqDiario / HORAS;
-      const horasAlcance = pcs / consumoHora;
-
+      const horasAlcance = pcs / (reqDiario / HORAS);
       $("hrs").textContent = fmt(horasAlcance);
       setStatus(horasAlcance);
     }
 
     $("shiftBadge").textContent = `Jornada: ${HORAS} h/día`;
-    rebuildDatalist();
+    buildDatalist();
 
     $("seb").addEventListener("input", () => calc());
     $("pz").addEventListener("input", () => calc("pz"));
